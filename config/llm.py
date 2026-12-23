@@ -2,11 +2,12 @@ from typing import Any
 
 from langchain_openai import ChatOpenAI
 
-from config.settings import settings
+from config.settings import get_settings
 
 
 def get_llm() -> ChatOpenAI:
     """Crée le client LLM à partir des settings."""
+    settings = get_settings()
     return ChatOpenAI(
         model=settings.llm_model,
         api_key=settings.llm_api_key,

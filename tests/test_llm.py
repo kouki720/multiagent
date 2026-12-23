@@ -1,14 +1,12 @@
 from types import SimpleNamespace
 
+import config.llm as llm_module
 from config.llm import _extract_usage, get_llm
 from config.settings import Settings
 
 
 def test_get_llm_uses_settings(fake_settings: Settings, monkeypatch) -> None:
-    # On injecte les settings factices dans le module llm
-    import config.llm as llm_module
-
-    monkeypatch.setattr(llm_module, "settings", fake_settings)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: fake_settings)
     llm = get_llm()
     assert llm.model_name == "nvidia/nemotron-3.5-lightning-30b-a3b"
 
