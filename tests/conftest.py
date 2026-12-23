@@ -1,6 +1,10 @@
+import os
+
 import pytest
 
 from config.settings import Settings
+
+os.environ.setdefault("LLM_API_KEY", "nvapi-test-fake")
 
 
 @pytest.fixture
