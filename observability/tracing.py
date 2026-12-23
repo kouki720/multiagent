@@ -13,12 +13,13 @@ def trace_context(
     user_id: str | None = None,
     session_id: str | None = None,
     thread_id: str | None = None,
-    metadata: dict | None = None,
+    metadata: dict[str, object] | None = None,
 ) -> Iterator[Langfuse]:
     """Ouvre un contexte de trace Langfuse et le ferme proprement."""
     lf = get_langfuse()
-    with lf.start_as_current_span(
+    with lf.start_as_current_observation(
         name=name,
+        as_type="span",
         metadata={
             **(metadata or {}),
             "user_id": user_id,
@@ -36,7 +37,6 @@ def current_trace_id() -> str | None:
     """Retourne l'identifiant de la trace courante (pour A2A plus tard)."""
     lf = get_langfuse()
     try:
-        span = lf.get_current_observation()
-        return span.trace_id if span else None
+        return lf.get_current_observation_id()
     except Exception:
         return None

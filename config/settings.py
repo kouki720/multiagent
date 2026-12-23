@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,7 +15,7 @@ class Settings(BaseSettings):
     # LLM
     llm_provider: str = "nvidia"
     llm_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
-    llm_api_key: str
+    llm_api_key: str = Field(...)
     llm_base_url: str = "https://integrate.api.nvidia.com/v1"
 
     # Budgets
@@ -44,4 +45,4 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    return Settings()  # type: ignore[call-arg]
