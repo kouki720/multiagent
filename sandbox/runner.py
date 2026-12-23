@@ -38,7 +38,7 @@ def run_in_sandbox(
             nano_cpus=int(limits.cpu * 1_000_000_000),
             working_dir=workdir,
             read_only=True,
-            tmpfs={workdir: "rw,size=256m"},
+            tmpfs={workdir: "rw,size=256m,uid=1000,gid=1000"},
             user="sandbox",
         )
     except ImageNotFound as exc:
